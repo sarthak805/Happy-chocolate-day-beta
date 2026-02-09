@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chocolate Day 💗</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#3b1f1f,#5a2b2b,#8b4513);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:500px;
+  background:rgba(0,0,0,0.35);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 30px rgba(0,0,0,0.6);
+  text-align:center;
+}
+
+.page{ display:none; }
+.page.active{ display:block; }
+
+h1{ margin:10px 0; font-size:28px; }
+
+.box{
+  background:rgba(255,255,255,0.12);
+  padding:14px;
+  border-radius:15px;
+  margin:10px 0;
+  line-height:1.5;
+}
+
+.btn{
+  background:#ff4d6d;
+  border:none;
+  padding:10px 16px;
+  border-radius:12px;
+  color:#fff;
+  font-weight:bold;
+  margin:6px;
+  cursor:pointer;
+}
+
+.btnSoft{
+  background:#ffffff22;
+  border:1px solid #fff3;
+}
+
+#hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.letter{
+  display:none;
+  margin-top:10px;
+  background:#fff;
+  color:#000;
+  padding:12px;
+  border-radius:12px;
+}
+
+.music{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>Happy Chocolate Day 🍫💗</h1>
+
+<div class="box">
+Kitu… tum meri favourite chocolate ho 😌  
+Sweet… addictive… aur bina tumhare din incomplete ❤️
+</div>
+
+<button class="btn" onclick="go(2)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h1>My Sweet Girl 💞</h1>
+
+<div class="box">
+Tumhari smile melted chocolate jaisi hai…  
+soft… warm… aur perfect 🥺💗<br><br>
+
+Agar tum paas hoti na…  
+main tumhe hug karke kabhi chhodta hi nahi 😭❤️
+</div>
+
+<button class="btnSoft btn" onclick="go(1)">⬅ Back</button>
+<button class="btn" onclick="go(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h1>Chocolate Promise 🤎</h1>
+
+<div class="box">
+Main promise karta hoon…  
+har chocolate share karunga…  
+par tumhe kabhi share nahi karunga 😌💗
+</div>
+
+<button class="btnSoft btn" onclick="go(2)">⬅ Back</button>
+<button class="btn" onclick="go(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h1>Love Letter 💌</h1>
+
+<button class="btn" onclick="openLetter()">Open Letter</button>
+
+<div class="letter" id="letter">
+Kitu…<br><br>
+Chocolate day pe sirf ek baat bolni hai —  
+tum meri life ki sabse sweet cheez ho 💗<br><br>
+
+Distance ho ya problems…  
+main hamesha tumhara hoon ❤️<br><br>
+
+— Sarthak 💙
+</div>
+
+<button class="btnSoft btn" onclick="go(3)">⬅ Back</button>
+<button class="btn" onclick="go(5)">Next ➜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<h1>Forever Sweet 💞</h1>
+
+<div class="box">
+I love you more than chocolate…  
+aur ye serious baat hai 😌🍫❤️
+</div>
+
+<button class="btnSoft btn" onclick="go(4)">⬅ Back</button>
+<button class="btn" onclick="hearts(30)">Magic ✨</button>
+</div>
+
+</div>
+
+<!-- Music -->
+<div class="music">
+<button class="btn" onclick="playMusic()">🎶 Music</button>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+  hearts(8);
+}
+
+function openLetter(){
+  const l=document.getElementById("letter");
+  l.style.display=l.style.display==="block"?"none":"block";
+  hearts(12);
+}
+
+function hearts(n){
+  const layer=document.getElementById("hearts");
+  for(let i=0;i<n;i++){
+    let h=document.createElement("div");
+    h.innerText="💗";
+    h.style.position="fixed";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.fontSize=20+Math.random()*20+"px";
+    h.style.transition="2.5s linear";
+    layer.appendChild(h);
+    setTimeout(()=>{
+      h.style.transform="translateY(-110vh)";
+      h.style.opacity=0;
+    },50);
+    setTimeout(()=>h.remove(),2600);
+  }
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+setInterval(()=>hearts(2),1200);
+</script>
+
+</body>
+</html>
